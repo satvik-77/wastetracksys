@@ -190,7 +190,7 @@ export function SystemPreview() {
 
         {/* Citizen panel */}
         {role === "citizen" ? (
-          <div key="citizen" role="tabpanel" id="panel-citizen" aria-labelledby="tab-citizen" className="wt-fade mt-8 grid gap-6 lg:grid-cols-2">
+          <div key="citizen" role="tabpanel" id="panel-citizen" aria-labelledby="tab-citizen" className="wt-fade mt-8 grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
             <Panel title="Report a Missed Pickup" meta="Demo form — local only">
               <form onSubmit={submitReport} className="space-y-4">
                 <div>
@@ -268,7 +268,7 @@ export function SystemPreview() {
 
         {/* Staff panel */}
         {role === "staff" ? (
-          <div key="staff" role="tabpanel" id="panel-staff" aria-labelledby="tab-staff" className="wt-fade mt-8 grid gap-6 lg:grid-cols-2">
+          <div key="staff" role="tabpanel" id="panel-staff" aria-labelledby="tab-staff" className="wt-fade mt-8 grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
             <Panel title="Assigned Schedule — VH-02 · 12 MAR" meta="Demo duty list">
               <ul className="space-y-3">
                 {pickups.map((p) => (
@@ -332,7 +332,7 @@ export function SystemPreview() {
               <Metric label="Open cases" value={cases.filter((c) => c.status !== "Resolved").length} />
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
               <Panel title="Missed & Unverified Queue" meta="Live demo state">
                 <DataTable head={["Pickup", "Location", "Window", "Status"]}>
                   {queue.map((p) => (

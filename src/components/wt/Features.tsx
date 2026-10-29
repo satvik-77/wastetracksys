@@ -177,7 +177,7 @@ function SupervisorPreview() {
 function CaseHistoryPreview() {
   return (
     <Panel title="Case History — WT-2026-0148" meta="Closed">
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 [&>*]:min-w-0">
         <div>
           <TimelineEntry time="07:40" label="Citizen report submitted — LOC-033, Old Depot Lane" />
           <TimelineEntry time="08:05" label="Case verified against schedule — no verification on record" />
@@ -305,7 +305,7 @@ export function Features() {
             <Reveal key={f.key}>
               <article
                 className={cn(
-                  "grid items-center gap-8 border-t border-border py-12 last:border-b md:grid-cols-12 md:gap-12 md:py-16",
+                  "grid items-center gap-8 border-t border-border py-12 last:border-b md:grid-cols-12 md:gap-12 md:py-16 [&>*]:min-w-0",
                 )}
               >
                 <div className={cn("md:col-span-4", i % 2 === 1 && "md:order-2 md:col-start-9")}>
