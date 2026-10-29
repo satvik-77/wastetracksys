@@ -39,7 +39,7 @@ function SchedulePreview() {
 }
 
 function VerificationPreview() {
-  const rec: DemoPickup = DEMO_PICKUPS[0];
+  const rec = DEMO_PICKUPS[0]!;
   return (
     <Panel title="Collection Record — PU-2601" meta="Verified">
       <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">

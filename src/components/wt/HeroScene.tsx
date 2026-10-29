@@ -21,7 +21,7 @@ function ThreadSphere({ reduced }: { reduced: boolean }) {
 
   const lines = React.useMemo(() => {
     const arr: THREE.Line[] = [];
-    const palette = [0xf0f0f0, 0xc4c4c4, 0x8f8f8f, 0x5f5f5f];
+    const palette: [number, number, number, number] = [0xf0f0f0, 0xc4c4c4, 0x8f8f8f, 0x5f5f5f];
     for (let i = 0; i < 78; i++) {
       const axis = new THREE.Vector3().randomDirection();
       const u = new THREE.Vector3().randomDirection().cross(axis);

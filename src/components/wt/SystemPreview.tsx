@@ -41,7 +41,7 @@ export function SystemPreview() {
   const [cases, setCases] = React.useState(DEMO_CASES);
 
   /* ----- citizen form state ----- */
-  const [locId, setLocId] = React.useState(DEMO_LOCATIONS[0].id);
+  const [locId, setLocId] = React.useState(DEMO_LOCATIONS[0]!.id);
   const [description, setDescription] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
 

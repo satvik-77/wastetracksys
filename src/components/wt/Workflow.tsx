@@ -5,7 +5,7 @@ import { MonoTag, Reveal, SectionHead } from "./bits";
 
 export function Workflow() {
   const [activeIdx, setActiveIdx] = React.useState(0);
-  const active = WORKFLOW_STAGES[activeIdx];
+  const active = WORKFLOW_STAGES[activeIdx]!;
 
   const onArrowKey = (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -72,7 +72,7 @@ export function Workflow() {
                           : "border-silver-dim bg-background group-hover:border-foreground",
                       )}
                     />
-                    <MonoTag className={isActive ? "text-foreground" : undefined}>{stage.n}</MonoTag>
+                    <MonoTag className={isActive ? "text-foreground" : ""}>{stage.n}</MonoTag>
                     <span className="font-display text-lg font-semibold tracking-tight md:text-xl">
                       {stage.title}
                     </span>
