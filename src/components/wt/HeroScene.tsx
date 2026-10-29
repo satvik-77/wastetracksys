@@ -44,7 +44,7 @@ function ThreadSphere({ reduced }: { reduced: boolean }) {
       }
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
       const mat = new THREE.LineBasicMaterial({
-        color: palette[i % palette.length],
+        color: palette[i % palette.length] ?? 0x8f8f8f,
         transparent: true,
         opacity: 0.12 + Math.random() * 0.32,
       });
