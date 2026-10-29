@@ -1,24 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/wt/Nav";
+import { Hero } from "@/components/wt/Hero";
+import { Problem } from "@/components/wt/Problem";
+import { Workflow } from "@/components/wt/Workflow";
+import { Features } from "@/components/wt/Features";
+import { SystemPreview } from "@/components/wt/SystemPreview";
+import { EscalationDemo } from "@/components/wt/EscalationDemo";
+import { Closing } from "@/components/wt/Closing";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  ssr: false,
+  head: () => ({
+    meta: [
+      {
+        title: "WasteTrack — Collection Verification & Missed-Pickup Escalation",
+      },
+      {
+        name: "description",
+        content:
+          "WasteTrack verifies scheduled waste collection, detects missed pickups, escalates unresolved cases, and tracks every resolution.",
+      },
+      { property: "og:title", content: "WasteTrack — Every pickup. Accounted for." },
+      {
+        property: "og:description",
+        content:
+          "Verify scheduled waste collection. Detect missed pickups. Escalate unresolved cases. Track every resolution.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: IndexPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function IndexPage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <main>
+        <Hero />
+        <Problem />
+        <Workflow />
+        <Features />
+        <SystemPreview />
+        <EscalationDemo />
+        <Closing />
+      </main>
     </div>
   );
 }
